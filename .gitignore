@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Training outputs
+checkpoints/
+output/
+wandb/
+logs/
+
+# Data (too large for git)
+hunyuandata/
+for_DPO/*.json
+for_DPO/*.csv
+
+# Model weights
+miche/shapevae-*.ckpt
+*.pt
+*.pth
+*.ckpt
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+__MACOSX/
+Thumbs.db
+
+# Misc
+*.log
+*.tmp
+get-pip.py

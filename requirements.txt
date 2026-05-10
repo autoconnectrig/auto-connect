@@ -1,0 +1,40 @@
+# Core dependencies
+torch>=2.5.0
+accelerate>=1.1.0
+deepspeed>=0.16.0
+
+# Transformer & model
+x-transformers==1.26.6
+einops>=0.8.0
+pytorch-custom-utils==0.0.21
+beartype>=0.20.0
+classifier-free-guidance-pytorch==0.5.1
+ema-pytorch>=0.7.7
+vector-quantize-pytorch==1.12.8
+torchtyping>=0.1.5
+flash-attn>=2.7.0
+
+# Point cloud processing
+point-cloud-utils>=0.31.0
+torch-geometric>=2.6.1
+trimesh>=4.5.0
+open3d>=0.19.0
+
+# Training utilities
+pytorch-warmup>=0.2.0
+omegaconf>=2.3.0
+wandb>=0.19.0
+tqdm>=4.67.0
+
+# Evaluation & visualization
+numpy>=1.26.0
+scipy>=1.14.0
+scikit-image>=0.24.0
+matplotlib>=3.9.0
+opencv-python>=4.10.0
+Pillow>=11.0.0
+
+# Misc
+pyyaml>=6.0.0
+easydict>=1.13
+chardet>=5.2.0

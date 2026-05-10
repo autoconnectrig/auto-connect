@@ -1,0 +1,50 @@
+# Auto-Connect: DPO Training Config
+# Modify paths below to match your environment
+
+exp_name: 'auto_connect_dpo'
+logdir: './checkpoints'
+
+# Model architecture
+conditioned_on_pc: True
+architecture: 'plain'
+checkpointing: False
+fix_cond_len: True
+depth: 24
+dim: 1024
+attn_dim_head: 64
+new_cond_proj: True
+cross_attn_interval: True
+shift_type: 'post'
+pc_encoder_name: miche-1024-feature
+pc_encoder_freeze: True
+max_seq_len: 1200
+max_level_len: 80
+
+# Training hyperparameters
+pc_num: 20000
+batch_size: 1
+quant_bit: 7
+mode: 'vertices'
+learning_rate: 0.00001
+val_num_batches: 5
+grad_accum_every: 1
+warmup_steps: 1000
+weight_decay: 0.001
+dropout: 0.1
+max_grad_norm: 0.5
+dpo_beta: 0.5
+checkpoint_every: 1000
+num_train_steps: 100000
+val_every: 25000000000000
+loss_type: 'dpo'  # Options: 'dpo', 'kto'
+
+# Resume from SFT checkpoint (required for DPO)
+resume: './checkpoints/auto_connect_sft_magic/mesh-transformer.ckpt.best.pt'
+
+# Data paths
+rig_info_dir: './output/sft_predictions'
+obj_dir: './data/magic/obj_remesh'
+json_path: './for_DPO/dpo_pairs.json'
+
+# Data augmentation
+shift_scale: 0.3
